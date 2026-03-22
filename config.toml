@@ -1,0 +1,57 @@
+theme = "kanagawa"
+
+[editor]
+scrolloff = 999
+line-number = "relative"
+bufferline = "multiple"
+
+[editor.cursor-shape]
+insert = "bar"
+normal = "block"
+select = "underline"
+
+[editor.file-picker]
+hidden = true # Show hidden files
+git-ignore = true # Respect .gitignore
+
+[editor.indent-guides]
+render = true
+character = "¦" # Alternatives: "│", "┆", "┊", "╎", "¦"
+skip-levels = 1
+
+[editor.soft-wrap]
+enable = true
+
+[editor.statusline]
+left = ["mode", "spacer", "spinner", "spacer", "version-control", "file-name", "file-modification-indicator"]
+right = ["diagnostics", "version-control", "selections", "position", "total-line-numbers", "file-encoding", "file-type"]
+separator = "│"
+# mode.normal = "NORMAL"
+# mode.insert = "INSERT"
+# mode.select = "SELECT"
+
+[keys.normal]
+C-s = ":w"
+S-l = "goto_next_buffer"
+S-h = "goto_previous_buffer"
+"}" = "goto_next_paragraph"
+"{" = "goto_prev_paragraph"
+C-j = ["extend_to_line_bounds", "delete_selection", "paste_after"]
+C-k = ["extend_to_line_bounds", "delete_selection", "move_line_up", "paste_before"]
+A-j = ["extend_to_line_bounds", "delete_selection", "paste_after"]
+A-k = ["extend_to_line_bounds", "delete_selection", "move_line_up", "paste_before"]
+A-g = [
+    ":write-all",
+    ":new",
+    ":insert-output lazygit",
+    ":buffer-close!",
+    ":redraw",
+    ":reload-all"
+]
+
+[keys.insert]
+C-s = ":w"
+"C-[" = "normal_mode"
+
+[keys.select]
+"C-[" = "exit_select_mode"
